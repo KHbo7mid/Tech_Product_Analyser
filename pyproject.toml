@@ -1,0 +1,18 @@
+[project]
+name = "tunisiantechproductanalysor"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fake-useragent>=2.2.0",
+    "langchain>=0.3.27",
+    "langchain-community>=0.3.31",
+    "ollama>=0.6.0",
+    "pandas>=2.3.3",
+    "playwright>=1.55.0",
+    "python-dotenv>=1.1.1",
+    "streamlit>=1.50.0",
+    "tinydb>=4.8.2",
+    "tqdm>=4.67.1",
+]

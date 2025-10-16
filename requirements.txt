@@ -1,0 +1,10 @@
+streamlit
+playwright
+fake-useragent
+tinydb
+langchain
+langchain-community
+ollama
+python-dotenv
+pandas
+tqdm
