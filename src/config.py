@@ -60,15 +60,6 @@ TUNISIAN_ECOMMERCE_SITE= {
 }
 
 
-# Tech product categories with keywords
-TECH_CATEGORIES = {
-    "laptops": ["laptop", "ordinateur portable", "pc portable", "notebook"],
-    "smartphones": ["smartphone", "téléphone", "mobile", "iphone", "samsung"],
-    "tablets": ["tablette", "tab", "ipad"],
-    "gaming": ["gaming", "jeu", "gamer", "rtx", "gtx"],
-    "components": ["processeur", "cpu", "ram", "carte mère", "ssd", "disque dur"]
-}
-
 PRODUCT_SPECS_MAPPING = {
     "processor": ["processeur", "cpu", "intel", "amd", "ryzen", "core i"],
     "ram": ["ram", "mémoire", "memory", "ddr"],

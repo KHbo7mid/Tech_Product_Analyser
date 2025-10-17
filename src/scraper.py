@@ -4,7 +4,7 @@ from typing import List, Dict
 from tqdm import tqdm
 from fake_useragent import UserAgent
 from playwright.async_api import async_playwright
-from config import TUNISIAN_ECOMMERCE_SITE, PRODUCT_SPECS_MAPPING
+from src.config import TUNISIAN_ECOMMERCE_SITE, PRODUCT_SPECS_MAPPING
 
 
 class TunisianScraper:
@@ -177,14 +177,30 @@ class TunisianScraper:
         except:
             return 0.0
 
-    def run(self, product_name: str, sites: List[str] = None, max_results_per_site: int = 10) -> List[Dict]:
-        """Synchronous wrapper for async function"""
-        return asyncio.run(self.search_products(product_name, sites, max_results_per_site))
+    
+
+class SyncTunisianScraper:
+    def __init__(self,headless: bool =True):
+        self.scraper= TunisianScraper(headless=headless)
+        
+    def search_products(self,product_name: str,sites: List[str]=None, max_results_per_site: int=10) -> List[Dict]:
+        try:
+            loop =asyncio.ProactorEventLoop()
+            asyncio.set_event_loop(loop)
+            
+            products=loop.run_until_complete(
+                self.scraper.search_products(
+                    product_name,
+                    sites=sites,
+                    max_results_per_site=max_results_per_site
+                )
+            )
+            return products
+        except Exception as e:
+            print(f"Error in synchronous wrapper: {e}")
+            return []
+        finally:
+            if loop:
+                loop.close()
 
 
-if __name__ == "__main__":
-    scraper = TunisianScraper(headless=True)
-    results = scraper.run("iPhone 13", max_results_per_site=5)
-    print(f"✅ Found {len(results)} products total")
-    for r in results[:5]:
-        print(r)
