@@ -69,3 +69,25 @@ PRODUCT_SPECS_MAPPING = {
     "battery": ["batterie", "battery", "autonomie"],
     "weight": ["poids", "weight", "kg", "grammes"]
 }
+TECH_CATEGORIES = {
+    "smartphones": {
+        "keywords": ["smartphone", "téléphone", "mobile", "iphone", "samsung", "huawei", "xiaomi", "oppo", "realme", "oneplus"],
+        "exclude": ["coque", "protection", "étui", "housse", "film", "chargeur", "cable", "casque"]
+    },
+    "laptops": {
+        "keywords": ["laptop", "ordinateur portable", "pc portable", "notebook", "macbook", "ultrabook"],
+        "exclude": ["sac", "sacs", "chargeur", "souris", "clavier"]
+    },
+    "tablets": {
+        "keywords": ["tablette", "tab", "ipad", "samsung tab", "huawei mediapad"],
+        "exclude": ["coque", "protection", "étui", "support", "stylo"]
+    },
+    "gaming": {
+        "keywords": ["gaming", "jeu", "gamer", "rtx", "gtx", "playstation", "xbox", "nintendo"],
+        "exclude": ["sticker", "autocollant", "poster", "poster"]
+    },
+    "components": {
+        "keywords": ["processeur", "cpu", "ram", "carte mère", "ssd", "disque dur", "carte graphique", "alimentation"],
+        "exclude": ["cable", "vis", "support", "kit"]
+    }
+}
